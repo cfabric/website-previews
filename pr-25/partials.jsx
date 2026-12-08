@@ -142,7 +142,7 @@ window.GitHubIcon = function GitHubIcon({ size = 18 }) {
 
 // The invitation to the development environment (everything included), above the header on every page.
 // Closed once, it stays closed in that browser (localStorage).
-const DEVENV_URL = 'https://smgr.cfabric.org/devenv';
+const DEVENV_URL = 'https://smgr.cfabric.org/devenv?from=website-bar';   // the tag shows on SMGR's Entry link tab
 const DEVENV_BAR_KEY = 'devenv-bar-closed';
 function DevenvBar() {
   const [closed, setClosed] = React.useState(() => {
