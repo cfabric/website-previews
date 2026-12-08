@@ -140,9 +140,15 @@ window.GitHubIcon = function GitHubIcon({ size = 18 }) {
   );
 };
 
+// The development environment's address, the only place it is written: every button to it uses
+// devenvUrl(from). The from tag names the button (website-bar, website-hero, website-band); SMGR
+// counts visits per tag and does not pass it on.
+window.devenvUrl = function devenvUrl(from) {
+  return 'https://smgr.cfabric.org/devenv?from=' + encodeURIComponent(from);
+};
+
 // The invitation to the development environment (everything included), above the header on every page.
 // Closed once, it stays closed in that browser (localStorage).
-const DEVENV_URL = 'https://smgr.cfabric.org/devenv?from=website-bar';   // the tag shows on SMGR's Entry link tab
 const DEVENV_BAR_KEY = 'devenv-bar-closed';
 function DevenvBar() {
   const [closed, setClosed] = React.useState(() => {
@@ -156,7 +162,7 @@ function DevenvBar() {
   return (
     <div className="devenv-bar" role="region" aria-label="Development environment, everything included">
       <div className="devenv-bar__inner">
-        <a className="devenv-bar__link" href={DEVENV_URL}>
+        <a className="devenv-bar__link" href={devenvUrl('website-bar')}>
           <span className="devenv-bar__tag">New</span>
           <span className="devenv-bar__long">Build a real web app with an AI agent. Everything included, in your browser.</span>
           <span className="devenv-bar__short">Web apps with AI, all included</span>
